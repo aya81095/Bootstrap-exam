@@ -1,0 +1,570 @@
+.header-font {
+  font-family: "Montserrat", sans-serif;
+}
+.text-font {
+  font-family: "Poppins", sans-serif;
+}
+.container {
+  width: 77%;
+}
+.navbar {
+  background-color: transparent !important;
+}
+a {
+  text-decoration: none;
+}
+ul {
+  list-style: none;
+  padding-left: 0;
+}
+.sec-pad {
+  padding-block: 80px;
+}
+.black-text {
+  color: #343434;
+}
+.gray-text {
+  color: #748182;
+}
+.black-bg {
+  background-color: #1c1c1c;
+}
+.sec-bg {
+  background-color: #f7f7f7;
+}
+.w-fit {
+  width: fit-content;
+}
+
+/* ! loader */
+.preload {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  z-index: 999999;
+  overflow: hidden;
+  pointer-events: none;
+}
+.preload::after {
+  content: "";
+  width: 100%;
+  height: 50%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  animation: load 1.2s 1 forwards;
+}
+.preload::before {
+  content: "";
+  width: 100%;
+  height: 50%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  animation: load 1.2s forwards;
+}
+@keyframes load {
+  from {
+    height: 50%;
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0.3;
+  }
+}
+.preload .load-circle {
+  margin: 50vh auto;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 10px solid #e8e8e8;
+  border-top: 10px solid #000;
+  animation: loading 1.2s 1 linear forwards;
+}
+@keyframes loading {
+  0% {
+    transform: rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* & navbar animation */
+.navbar {
+  padding-block: 30px;
+  z-index: 5555;
+}
+body:not(:has(a[href="#home"].active)) .navbar {
+  background-color: #fff !important;
+  position: fixed !important;
+  animation: navbar forwards 1s;
+  box-shadow: 0px 30px 50px rgba(0, 0, 0, 0.05);
+}
+body:not(:has(a[href="#home"].active)) .navbar .container .navbar-brand,
+body:not(:has(a[href="#home"].active)) .navbar .container ul li a {
+  color: #343434 !important;
+}
+body:not(:has(a[href="#home"].active)) .navbar-nav .nav-link::after {
+  background-color: #343434;
+}
+body:not(:has(a[href="#home"].active)) .navbar .container i {
+  color: #343434 !important;
+}
+@keyframes navbar {
+  from {
+    transform: translatey(20px);
+    opacity: 0;
+    padding-block: 30px;
+  }
+  to {
+    transform: translatey(0px);
+    opacity: 1;
+    padding-block: 10px;
+  }
+}
+/* & hero section */
+.navbar-nav .nav-link {
+  position: relative;
+  color: #fff !important;
+  padding-inline: 0 !important;
+  margin-left: 30px;
+  font-size: 15px;
+  width: fit-content;
+}
+.navbar-nav .nav-link::after {
+  content: "";
+  height: 2px;
+  width: 0;
+  background-color: #fff;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5px;
+  transition: width 500ms;
+}
+.navbar-nav .nav-link.active::after {
+  width: 100%;
+}
+header.vh-100 {
+  background-image: linear-gradient(#000000a3, #000000a3),
+    url("../images/bg.jpg");
+  background-position: 0px 0px;
+  background-size: cover;
+}
+header .container > span {
+  font-weight: 800 !important;
+}
+header .container .links i {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #00000083;
+  color: #fff;
+}
+/* & about */
+.about .container .row .img {
+  position: relative;
+  padding-left: 2rem;
+  padding-bottom: 2rem;
+}
+.about .container .row .img::after {
+  content: "";
+  width: 80%;
+  height: 80%;
+  background-image: url("../images/dots.png");
+  background-repeat: repeat;
+  position: absolute;
+  left: 0px;
+  bottom: 0px;
+  z-index: -1;
+}
+.progress {
+  --bs-progress-height: 1.6rem;
+  margin-bottom: 2rem;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.15) inset;
+}
+.progress .progress-bar span {
+  font-size: 13px;
+}
+.about .container .row .content > span {
+  letter-spacing: 2px;
+}
+.about .container .row .content p {
+  font-size: 17px;
+}
+.about .container .row .content h2 {
+  font-weight: 800;
+}
+.about .container .row .content button {
+  font-size: 13px;
+  border: 1px solid #000 !important;
+}
+.about .container .row .content .btn1,
+.about .container .row .content .btn2 {
+  transition: background-color 300ms, color 300ms;
+}
+.about .container .row .content .btn1:hover {
+  background-color: transparent;
+  color: #343434 !important;
+}
+.about .container .row .content .btn2:hover {
+  background-color: #1c1c1c !important;
+  color: #fff !important;
+}
+
+/* & services */
+.services .container header h2 {
+  font-size: 40px;
+  font-weight: 900;
+  position: relative;
+  z-index: 4;
+}
+.services .container header h2::after {
+  content: "";
+  width: 100%;
+  height: 30px;
+  background-image: url("../images/dots.png");
+  background-repeat: repeat;
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+  z-index: -1;
+}
+.services .container .row .card {
+  padding: 50px 20px;
+  line-height: 1.6;
+  letter-spacing: 0.5px;
+  word-spacing: 2px;
+  box-shadow: 0px 10px 30px -8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 25px;
+}
+.services .container .row .card p {
+  font-size: 14px;
+}
+.services .container .row .card h5 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-block: 20px;
+}
+.services .container .row .card .icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background-color: #f4f4f4;
+  font-size: 30px;
+  transition: background-color 500ms, color 500ms;
+}
+.services .container .row .card:hover .icon {
+  background-color: #1c1c1c;
+  color: #fff;
+}
+
+/* & portfolio */
+.portfolio header h2 {
+  font-size: 40px;
+  font-weight: 900;
+  position: relative;
+  z-index: 4;
+}
+.portfolio header h2::after {
+  content: "";
+  width: 100%;
+  height: 30px;
+  background-image: url("../images/dots.png");
+  background-repeat: repeat;
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+  z-index: -1;
+}
+.nav-pills {
+  --bs-nav-pills-border-radius: none !important;
+  --bs-nav-pills-link-active-color: #343434 !important;
+  --bs-nav-pills-link-active-bg: transparent !important;
+}
+.portfolio .container .nav-pills .nav-link {
+  border: none;
+  --bs-nav-link-font-weight: 700;
+  --bs-nav-link-color: #343434 !important;
+  --bs-nav-link-hover-color: none;
+  color: #343434 !important;
+  position: relative;
+  padding-inline: 0;
+  margin-inline: 20px;
+}
+.portfolio .container .nav-pills .nav-link::after {
+  content: "";
+  height: 2px;
+  width: 0;
+  background-color: #343434;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  transition: width 500ms;
+}
+.portfolio .container .nav-pills .nav-link.active::after {
+  width: 100%;
+}
+.portfolio .container .row .img .layer .content h6 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.portfolio .container .row .img .layer .content .links i {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #1c1c1c;
+  border: 1px solid #343434;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 500ms, color 500ms;
+}
+.portfolio .container .row .img .layer .content .links i:hover {
+  background-color: #fff;
+  color: #343434;
+}
+.portfolio .container .row .img .layer .content h6,
+.portfolio .container .row .img .layer .content .links {
+  padding-block: 20px;
+  margin-block: 15px;
+  opacity: 1;
+  transition: padding-block 500ms;
+}
+.portfolio .container .row .img .layer {
+  position: absolute;
+  inset: 5px;
+  transform: translateY(10px);
+  background: rgba(255, 255, 255, 0.95);
+  opacity: 0;
+  transition: transform 500ms, opacity 500ms;
+}
+.portfolio .container .row .img:hover .layer {
+  transform: translateY(0px);
+  opacity: 1;
+}
+.portfolio .container .row .img:hover .layer h6,
+.portfolio .container .row .img:hover .layer .links {
+  padding-block: 0px;
+}
+
+/* & slider */
+.test header h2 {
+  font-size: 40px;
+  font-weight: 900;
+  position: relative;
+  z-index: 4;
+}
+.test header h2::after {
+  content: "";
+  width: 100%;
+  height: 30px;
+  background-image: url("../images/dots.png");
+  background-repeat: repeat;
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+  z-index: -1;
+}
+.test .container .slide .carousel-inner .carousel-item .img {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-inline: auto;
+}
+.test .container .slide .carousel-inner .carousel-item p {
+  word-spacing: 2.5;
+}
+.test .container .slide .carousel-inner .carousel-item span {
+  font-size: 13px;
+  font-weight: 500;
+}
+.test .container .slide .carousel-indicators button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #d6d6d6;
+  margin-inline: 8px;
+}
+.test .container .slide .carousel-indicators button:hover {
+  background-color: #748182;
+}
+.test .container .slide .carousel-indicators button.active {
+  background-color: #748182;
+}
+
+/* & counter */
+.counter .container .row .count span {
+  font-size: 30px;
+  font-weight: 900;
+  padding-block: 10px;
+}
+.counter .container .row .count p {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* & team */
+.team header h2 {
+  font-size: 40px;
+  font-weight: 900;
+  position: relative;
+  z-index: 4;
+}
+.team header h2::after {
+  content: "";
+  width: 100%;
+  height: 30px;
+  background-image: url("../images/dots.png");
+  background-repeat: repeat;
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+  z-index: -1;
+}
+.team .container .row .team-card {
+  background-color: #5b5b5b;
+}
+.team .container .row .team-card .info p {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+.team .container .row .team-card .info h3 {
+  font-size: 25px;
+  font-weight: 500;
+}
+.team .container .row .team-card .img .layer .content .links i {
+  font-size: 18px;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background-color: #1c1c1c;
+  border: 1px solid #1c1c1c;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 500ms, color 500ms;
+}
+.team .container .row .team-card .img .layer .content .links i:hover {
+  background-color: #fff;
+  color: #1c1c1c;
+}
+.team .container .row .team-card .img .layer {
+  z-index: 5;
+  position: absolute;
+  inset: 5px;
+  background: rgba(255, 255, 255, 0.95);
+  transform: rotateY(180deg) scale(0.5, 0.5);
+  opacity: 0;
+  transition: transform 500ms, opacity 500ms;
+}
+.team .container .row .team-card .img:hover .layer {
+  transform: rotateY(0deg) scale(1, 1);
+  opacity: 1;
+}
+
+.team .container .row .team-card:hover .img .layer {
+  transform: rotateY(0deg) scale(1, 1);
+  opacity: 1;
+}
+.team .container .row .team-card .img img {
+  transition: scale 500ms;
+}
+.team .container .row .team-card .img:hover img {
+  scale: 1.2;
+}
+
+/* & contact us */
+.contact header h2 {
+  font-size: 40px;
+  font-weight: 900;
+  position: relative;
+  z-index: 4;
+}
+.contact header h2::after {
+  content: "";
+  width: 100%;
+  height: 30px;
+  background-image: url("../images/dots.png");
+  background-repeat: repeat;
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+  z-index: -1;
+}
+.contact .container .row .contact-card i {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background-color: #f4f4f4;
+  font-size: 20px;
+  transition: background-color 500ms, color 500ms;
+}
+.contact .container .row .contact-card:hover i {
+  background-color: #1c1c1c;
+  color: #fff;
+}
+.contact .container .row .contact-card h5 {
+  font-size: 16px;
+  font-weight: 700;
+}
+.contact .container form input {
+  width: calc(50% - 1rem);
+  padding: 7px;
+  border: none;
+  background-color: #f4f4f4;
+  border-radius: 5px;
+}
+.contact .container form textarea {
+  width: 100%;
+  padding: 7px;
+  border: none;
+  background-color: #f4f4f4;
+  border-radius: 5px;
+}
+.contact .container form input:focus,
+.contact .container form textarea:focus {
+  outline: 0;
+}
+.contact .container form button {
+  font-size: 13px;
+  padding: 10px 40px;
+  border-radius: 5px;
+  border: 1px solid #1c1c1c !important;
+  transition: background-color 500ms, color 500ms;
+}
+.contact .container form button:hover {
+  background-color: #fff;
+  color: #1c1c1c !important;
+}
+
+/* & footer */
+footer {
+  padding-block: 2rem;
+}
+footer p {
+  font-size: 13px;
+  font-weight: 400;
+}
